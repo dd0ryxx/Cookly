@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход — Cookly</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <img src="images/logo.png" alt="Cookly">
+            </a>
+
+            <nav class="navigation">
+                <a href="recipes.html">Рецепты</a>
+                <a href="find-recipes.html">Идеи</a>
+                <a href="favorites.html">Избранное</a>
+            </nav>
+
+            <a href="login.html" class="profile-link" aria-label="Войти">
+                <img src="images/login.png" alt="Войти">
+            </a>
+        </div>
+    </header>
+
+    <main class="auth-main">
+
+        <div class="auth-image"></div>
+
+        <section class="auth-side">
+            <form class="auth-form login-form" id="loginForm" novalidate>
+
+                <h1>Вход</h1>
+
+                <div class="auth-fields">
+                    <input
+                        type="email"
+                        id="loginEmail"
+                        name="loginEmail"
+                        placeholder="Email"
+                        required
+                    >
+
+                    <input
+                        type="password"
+                        id="loginPassword"
+                        name="loginPassword"
+                        placeholder="Пароль"
+                        required
+                    >
+                </div>
+
+                <p class="auth-error" id="loginError"></p>
+
+                <button type="submit" class="auth-button">
+                    Войти
+                </button>
+
+            </form>
+
+            <p class="auth-switch">
+                Нет аккаунта?
+                <a href="register.html">Зарегистрироваться</a>
+            </p>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+
+            <div class="footer-social">
+                <a href="index.html" class="footer-logo">
+                    <img src="images/logo.png" alt="Cookly">
+                </a>
+
+                <div class="social-links">
+                    <a href="https://vk.ru/dxx7xx" target="_blank" rel="noopener noreferrer">
+                        <img src="images/vk.png" alt="ВКонтакте">
+                    </a>
+
+                    <a href="https://www.instagram.com/wxsllaaa/" target="_blank" rel="noopener noreferrer">
+                        <img src="images/inst.png" alt="Instagram">
+                    </a>
+
+                    <a href="https://t.me/dd0ryxx" target="_blank" rel="noopener noreferrer">
+                        <img src="images/tg.png" alt="Telegram">
+                    </a>
+                </div>
+            </div>
+
+            <nav class="footer-navigation">
+                <a href="recipes.html">Рецепты</a>
+                <a href="find-recipes.html">Идеи</a>
+                <a href="favorites.html">Избранное</a>
+            </nav>
+
+            <div class="footer-contacts">
+                <a href="mailto:cooklyinfo@mail.ru">cooklyinfo@mail.ru</a>
+                <a href="tel:+79033991133">+7 (903) 399-11-33</a>
+            </div>
+
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/auth.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Рецепт — Cookly</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/recipe.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <img src="images/logo.png" alt="Cookly">
+            </a>
+
+            <nav class="navigation">
+                <a href="recipes.html">Рецепты</a>
+                <a href="find-recipes.html">Идеи</a>
+                <a href="favorites.html">Избранное</a>
+            </nav>
+
+            <a href="login.html" class="profile-link">
+                <img src="images/login.png" alt="Войти">
+            </a>
+        </div>
+    </header> 
+
+    <main class="recipe-page">
+
+        <div class="recipe-container">
+            <div class="breadcrumbs">
+                <a href="index.html">Главная</a>
+                <span> / </span>
+                <a href="recipes.html">Рецепты</a>
+                <span> / </span>
+                <span id="breadcrumbName">Рецепт</span>
+            </div>
+
+            <section class="recipe-main">
+
+                <div class="recipe-photo">
+                    <img id="recipeImage" src="" alt="">
+                </div>
+
+                <div class="recipe-main-info">
+                    <span class="recipe-category-label" id="recipeCategory"></span>
+
+                    <h1 id="recipeName">Название рецепта</h1>
+
+                    <p class="recipe-description" id="recipeDescription"></p>
+
+                    <div class="recipe-meta">
+                        <div class="recipe-meta-item">
+                            <img src="images/clock.png" alt="">
+                            <div>
+                                <span>Время приготовления</span>
+                                <strong id="recipeTime"></strong>
+                            </div>
+                        </div>
+
+                        <div class="recipe-meta-item">
+                        <img src="images/portions.png" alt="">
+                            <div>
+                            <span>Количество порций</span>
+                            <div class="portions-control">
+                            <button type="button" id="decreasePortions" class="portion-btn">-</button>
+                            <strong id="recipePortions"></strong>
+                            <button type="button" id="increasePortions" class="portion-btn">+</button>
+                            </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="button" class="recipe-favorite" id="favoriteButton">
+                        <span id="favoriteIcon">♡</span>
+                        <span id="favoriteText">В избранное</span>
+                    </button>
+                </div>
+
+            </section>
+
+            <section class="recipe-ingredients">
+                <div class="recipe-section-heading">
+                    <h2>Ингредиенты</h2>
+                    <p>Всё необходимое для приготовления</p>
+                </div>
+
+                <div class="ingredients-list" id="ingredientsList"></div>
+            </section>
+
+            <section class="recipe-preparation">
+                <div class="recipe-section-heading">
+                    <h2>Приготовление</h2>
+                    <p>Следуйте простым шагам, чтобы получить вкусное блюдо</p>
+                </div>
+
+                <div class="preparation-list" id="preparationList"></div>
+            </section>
+
+            <section class="similar-recipes">
+                <div class="recipe-section-heading">
+                    <h2>Похожие рецепты</h2>
+                    <p>Попробуйте приготовить что-нибудь ещё</p>
+                </div>
+
+                <div class="similar-recipes-grid" id="similarRecipes"></div>
+            </section>
+
+            <section class="recipe-comments">
+                <div class="recipe-section-heading">
+                    <h2>Отзывы и комментарии</h2>
+                    <p>Поделитесь впечатлениями о рецепте</p>
+                </div>
+
+                <div class="comments-top">
+                    <span id="commentsCount">Комментариев: 0</span>
+
+                    <select id="commentsSort">
+                        <option value="newest">Сначала новые</option>
+                        <option value="oldest">Сначала старые</option>
+                        <option value="rating">Сначала с высокой оценкой</option>
+                    </select>
+                </div>
+
+                <div class="comments-list" id="commentsList"></div>
+
+                <div class="comment-form-block">
+                    <h3>Оставить комментарий</h3>
+
+                    <div id="loginMessage" class="login-message">
+                        Чтобы оставить комментарий, необходимо
+                        <a href="login.html">войти в аккаунт</a>.
+                    </div>
+
+                    <form id="commentForm" class="comment-form">
+
+                        <label for="commentRating">Ваша оценка</label>
+
+                        <div class="rating-select" id="ratingSelect">
+                            <button type="button" data-rating="1">★</button>
+                            <button type="button" data-rating="2">★</button>
+                            <button type="button" data-rating="3">★</button>
+                            <button type="button" data-rating="4">★</button>
+                            <button type="button" data-rating="5">★</button>
+                        </div>
+
+                        <label for="commentText">Комментарий</label>
+
+                        <textarea
+                            id="commentText"
+                            placeholder="Расскажите, понравился ли вам рецепт..."
+                            rows="4"
+                            required
+                        ></textarea>
+
+                        <button type="submit" class="comment-submit">
+                            Отправить комментарий
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+
+    <footer class="footer">
+    <div class="footer-container">
+
+        <div class="footer-social">
+            <a href="index.html" class="footer-logo">
+                <img src="images/logo.png" alt="Cookly">
+            </a>
+
+            <div class="social-links">
+    <a href="https://vk.ru/dxx7xx" target="_blank" rel="noopener noreferrer">
+        <img src="images/vk.png" alt="ВКонтакте">
+    </a>
+
+    <a href="https://www.instagram.com/wxsllaaa/" target="_blank" rel="noopener noreferrer">
+        <img src="images/inst.png" alt="Instagram">
+    </a>
+
+    <a href="https://t.me/dd0ryxx" target="_blank" rel="noopener noreferrer">
+        <img src="images/tg.png" alt="Telegram">
+    </a>
+</div>
+        </div>
+
+        <nav class="footer-navigation">
+            <a href="recipes.html">Рецепты</a>
+            <a href="find-recipes.html">Идеи</a>
+            <a href="favorites.html">Избранное</a>
+        </nav>
+
+        <div class="footer-contacts">
+            <a href="mailto:cooklyinfo@mail.ru">cooklyinfo@mail.ru</a>
+            <a href="tel:+79033991133">+7 (903) 399-11-33</a>
+        </div>
+
+    </div>
+</footer>
+
+<script src="js/script.js"></script>
+<script src="js/recipe.js"></script>
+
+</body>
+</html>
